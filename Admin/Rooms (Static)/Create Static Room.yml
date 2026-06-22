@@ -1,0 +1,59 @@
+info:
+  name: Create Static Room
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/rooms"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "pertemuan ruang s gabungan",  
+          "room_code": "",
+          "max_participants": 2,
+          "start_date": "2026-05-12T17:00:00+07:00",
+          "end_date": "2026-05-12T18:00:00+07:00"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/rooms"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "name": "Daily Standup",
+              "code": "standup-123"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Static room created successfully",
+              "room": {
+                  "id": 2,
+                  "name": "Weekly Sync",
+                  "code": "weekly-sync"
+              }
+          }
+
+docs: "Admin endpoint: Provisions a new persistent static room."

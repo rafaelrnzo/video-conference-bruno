@@ -1,0 +1,42 @@
+opencollection: 1.0.0
+
+info:
+  name: Livekit - Video Conference API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: base_url
+      value: http://192.168.111.109:8080
+    - name: token
+      value: eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJqVmVaVl9RaW9nYzRmQW4wVDRJT0Q2X1M4LW5FbXZ2elg0V0NYLXRJTDJrIn0.eyJleHAiOjE3ODE4MDgyODksImlhdCI6MTc4MTc3MjI4OSwianRpIjoiMTVlYjMzNmMtNzU1My00NTg3LTk0MWEtMjVlMDFlZjljZGY0IiwiaXNzIjoiaHR0cDovL2tleWNsb2FrLjEwLjcwLjAuNDUubmlwLmlvL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiI0YWQxMDAxZi0zNmZjLTQ0MDMtYWE1MC1hMDA5M2NiZTJkNjQiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJiYWRpa2xhdCIsInNlc3Npb25fc3RhdGUiOiIyMGM4NmQ0Mi03MWZjLTRhNTMtYWYzMS0xYzQwZGRhZmRhNmQiLCJhY3IiOiIxIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIHNzbyIsInNpZCI6IjIwYzg2ZDQyLTcxZmMtNGE1My1hZjMxLTFjNDBkZGFmZGE2ZCIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwib3JnIjoxLCJuYW1lIjoid2lwZW5ndWppIiwiZmlyc3RfbmFtZSI6IndpcGVuZ3VqaSIsImVtYWlsIjoicGVuZ3VqaUBleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoid2lwZW5ndWppIiwiaW5zdGFuc2kiOlsiYmFoYXNhIl19.TcNbIy7snxny5Q1c9bhFrbcDuvEstBGgYZuwkYM5ubd8EQN4Kd0VgwL_nB0thksYSKGHGyhXcqmuHNVCeT9qMkDlA7ej5eM-CR1avCryTF1uTKHBVmE0fAnt5WI2eIOO5LeIyVay6D-7f4Ylcf0jQOzv0PHBoRZE0nNROHZE2r6kY8tgWA7IA1asMJabvFgfKLlv1rk6IW0s3Q-54KbKQk48v3HvIKa96i-D_CcUOHTrPVsJ3a0LDNjk5aU80r7GKwae9_AKcX3_bgmWwUdI1RHvBH5WsLaY6bWbR9HrE17yKOJ6SfSv2wIuwOE8BM_W6XBo90NERHuhG_8yO275RA
+    - name: keycloak_url
+      value: http://keycloak.10.70.0.45.nip.io
+    - name: keycloak_realm
+      value: master
+    - name: keycloak_client_id
+      value: badiklat
+    - name: keycloak_client_secret
+      value: mysecret
+    - name: auth_service
+      value: ""
+
+docs:
+  content: collection for Video Conference Backend
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

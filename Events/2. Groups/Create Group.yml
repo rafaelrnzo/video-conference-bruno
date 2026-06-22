@@ -1,0 +1,27 @@
+info:
+  name: Create Group
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/groups"
+  headers:
+    - name: Authorization
+      value: Bearer {{admin_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Engineering Team",
+          "description": "Grup untuk tim developer"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,49 @@
+info:
+  name: Add Member
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/groups/89/members"
+  body:
+    type: json
+    data: |-
+      {
+          "user_ids": [2]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/groups/1/members"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "user_id": 2
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "User added to group successfully"
+          }
+
+docs: "Admin endpoint: Adds a specified user to a specific group."

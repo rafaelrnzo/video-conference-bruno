@@ -1,0 +1,51 @@
+info:
+  name: Admit Participant
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/livekit/admit"
+  body:
+    type: json
+    data: |-
+      {
+          "room_code": "room_code",
+          "identity": "participant_identity"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/livekit/admit"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room_code": "room_code",
+              "identity": "participant_identity"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Participant admitted successfully"
+          }
+
+docs: "Moderation endpoint: Admits a participant from the waiting room securely into the active room."

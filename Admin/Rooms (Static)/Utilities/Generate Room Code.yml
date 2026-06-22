@@ -1,0 +1,24 @@
+info:
+  name: Generate Room Code
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/rooms/24/regenerate-code?length=24"
+  headers:
+    - name: Authorization
+      value: Bearer <SILAKAN_ISI_DENGAN_TOKEN_JWT_ANDA>
+  params:
+    - name: length
+      value: "24"
+      type: query
+  auth:
+    type: bearer
+    token: eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJqVmVaVl9RaW9nYzRmQW4wVDRJT0Q2X1M4LW5FbXZ2elg0V0NYLXRJTDJrIn0.eyJleHAiOjE3Nzg2MDM5MDcsImlhdCI6MTc3ODU2NzkwNywianRpIjoiNTM0ZDU2YWUtZjg2ZC00MzhmLTg3ZDctY2I3MmI0ZTRjMjcxIiwiaXNzIjoiaHR0cDovL2tleWNsb2FrLjEwLjcwLjAuNDUubmlwLmlvL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJmOGI1OTMxMC02ZDg3LTQxYjktOTFiYS02MzJhNWViNzc2ZDIiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJiYWRpa2xhdCIsInNlc3Npb25fc3RhdGUiOiIwYzM4MDljMy05NTMzLTRkYTQtYWFlZS03OGJmOWRhZjJhYTMiLCJhY3IiOiIxIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIHNzbyIsInNpZCI6IjBjMzgwOWMzLTk1MzMtNGRhNC1hYWVlLTc4YmY5ZGFmMmFhMyIsInByZV9yb2xlIjoic3VwZXJhZG1pbiIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwib3JnIjoxLCJuYW1lIjoic3VwZXJhZG1pbiIsImZpcnN0X25hbWUiOiJzdXBlcmFkbWluIiwiZW1haWwiOiJ5YXNtZWVuLnNwZW5jZXJAaG90bWFpbC5jb20iLCJ1c2VybmFtZSI6InN1cGVyYWRtaW4iLCJpbnN0YW5zaSI6WyJiYWhhc2EiLCJiZWxhX25lZ2FyYSIsInRla2Z1bmdoYW4iLCJwdXNqZW1lbiIsImJhZGlrbGF0Il19.gTA1Nl0TDQKSUO78pf7Q5ZSavWW2jmO5yVVQRQep3whx2GCTfRKBephXmXzlL_1eZ6Pf1DKU5Y1s1-IawBTiY0Uc2tvWc9g2roqwtj5AgeqwOdtkkkgfE38RXJg5fz_dgP3stfdtrGpb1PDd7ap75GthxwEN70qXRQNFZvUPgrXk1DXEEcubudAwc8XByVnaECDOmJmuqEpWMqe5vK8eAmyKvGf_3Rpab3YZTsBYVwBpgDC-U1nqS3pJtPMP9v6dZF93P4TmumtTJ5xaWU4prAREIK1aeO6xi48jz_cuIEqgsVrFr201-Fm3KSImoMuhcXvxh1_6mDr6tRBbU3y_Uw
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

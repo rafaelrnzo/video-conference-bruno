@@ -1,0 +1,7 @@
+info:
+  name: Livekit
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

@@ -1,0 +1,38 @@
+info:
+  name: Sync Recordings
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/recordings/sync"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/recordings/sync"
+      method: POST
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Recordings synced successfully",
+              "synced_count": 5
+          }
+
+docs: "Admin endpoint: Synchronizes local recording metadata with the external storage provider (S3, etc)."

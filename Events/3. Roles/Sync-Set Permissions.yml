@@ -1,0 +1,26 @@
+info:
+  name: Sync/Set Permissions
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/roles/{{role_id}}/permissions"
+  headers:
+    - name: Authorization
+      value: Bearer {{admin_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "permission_id": [1, 2, 5, 6]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

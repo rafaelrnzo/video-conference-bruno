@@ -1,0 +1,55 @@
+info:
+  name: List Static Rooms
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/admin/rooms/?sort=newest"
+  params:
+    - name: sort
+      value: newest
+      type: query
+      description: |-
+        sort: 'newest', 'oldest', 'name_asc', 'name_desc', 'group'
+        search
+    - name: search
+      value: test
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/rooms"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "id": 1,
+                  "name": "Daily Standup",
+                  "code": "standup-123"
+              }
+          ]
+
+docs: "Admin endpoint: Retrieves all persistently scheduled/static rooms stored securely in the database."

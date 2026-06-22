@@ -1,0 +1,49 @@
+info:
+  name: Update Recording Status
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{base_url}}/admin/recordings/1/status"
+  body:
+    type: json
+    data: |-
+      {
+          "status": "COMPLETED"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/recordings/1/status"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+              "status": "COMPLETED"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Recording status updated successfully"
+          }
+
+docs: "Admin endpoint: Updates the internal state/status of a specific recording forcefully (e.g. mark as failed or completed manually)."

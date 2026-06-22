@@ -1,0 +1,47 @@
+info:
+  name: Get Link Meta
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/meta?url=https://google.com"
+  params:
+    - name: url
+      value: https://google.com
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/meta?url=https://google.com"
+      method: GET
+      params:
+        - name: url
+          value: https://google.com
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "title": "Google",
+              "description": "Search the world's information...",
+              "image": "https://www.google.com/images/branding/googlelogo.png"
+          }
+
+docs: Fetches and returns the open graph meta tags (title, description, image) for a provided URL (useful for chat previews).

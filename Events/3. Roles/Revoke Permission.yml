@@ -1,0 +1,18 @@
+info:
+  name: Revoke Permission
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/roles/{{role_id}}/permissions/{{perm_id}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{admin_token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

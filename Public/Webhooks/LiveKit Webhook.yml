@@ -1,0 +1,35 @@
+info:
+  name: LiveKit Webhook
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/livekit/webhook"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/livekit/webhook"
+      method: POST
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "status": "received"
+          }
+
+docs: Endpoint to receive and process webhook events sent by the LiveKit server (e.g., room started, participant joined).

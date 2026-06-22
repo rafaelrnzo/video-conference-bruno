@@ -1,0 +1,464 @@
+info:
+  name: List Roles
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/admin/roles"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success - Admin
+    request:
+      url: "{{base_url}}/admin/roles"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 11 Jun 2026 04:43:49 GMT
+        - name: transfer-encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 9,
+              "name": "Super Manager",
+              "description": "",
+              "permissions": [],
+              "created_at": "2026-06-10T13:27:31.534048+07:00",
+              "updated_at": "2026-06-10T13:28:23.226906+07:00"
+            },
+            {
+              "id": 3,
+              "name": "user",
+              "description": "Standard User",
+              "permissions": [],
+              "created_at": "2026-05-04T15:36:53.185168+07:00",
+              "updated_at": "2026-06-09T15:31:36.728017+07:00"
+            },
+            {
+              "id": 1,
+              "name": "admin",
+              "description": "Administrator",
+              "permissions": [
+                {
+                  "ID": 3,
+                  "CreatedAt": "2026-05-04T15:36:50.223373+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.984813+07:00",
+                  "DeletedAt": null,
+                  "key": "room:read",
+                  "label": "Manajemen Ruangan",
+                  "description": "Melihat tabel daftar ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 1,
+                  "CreatedAt": "2026-05-04T15:36:50.16336+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.904417+07:00",
+                  "DeletedAt": null,
+                  "key": "module:rooms:access",
+                  "label": "Manajemen Ruangan",
+                  "description": "Menyembunyikan menu ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 63,
+                  "CreatedAt": "2026-06-11T09:38:51.44605+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.935229+07:00",
+                  "DeletedAt": null,
+                  "key": "room:manage",
+                  "label": "Manajemen Ruangan",
+                  "description": "Mengelola Ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 7,
+                  "CreatedAt": "2026-05-04T15:36:50.28194+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.96122+07:00",
+                  "DeletedAt": null,
+                  "key": "room:share",
+                  "label": "Manajemen Ruangan",
+                  "description": "Membagikan tautan ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 12,
+                  "CreatedAt": "2026-05-04T15:36:50.362153+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.009698+07:00",
+                  "DeletedAt": null,
+                  "key": "group:read",
+                  "label": "Manajemen Kelompok",
+                  "description": "Melihat tabel daftar kelompok",
+                  "scope": "api"
+                },
+                {
+                  "ID": 64,
+                  "CreatedAt": "2026-06-11T09:38:51.485399+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.03293+07:00",
+                  "DeletedAt": null,
+                  "key": "group:manage",
+                  "label": "Manajemen Kelompok",
+                  "description": "Mengelola kelompok",
+                  "scope": "api"
+                },
+                {
+                  "ID": 17,
+                  "CreatedAt": "2026-05-04T15:36:50.434997+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.05708+07:00",
+                  "DeletedAt": null,
+                  "key": "user:read",
+                  "label": "Manajemen Peserta",
+                  "description": "Melihat tabel daftar peserta",
+                  "scope": "api"
+                },
+                {
+                  "ID": 22,
+                  "CreatedAt": "2026-05-04T15:36:50.494902+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.086079+07:00",
+                  "DeletedAt": null,
+                  "key": "module:recordings:access",
+                  "label": "Manajemen Rekaman",
+                  "description": "Menyembunyikan menu rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 23,
+                  "CreatedAt": "2026-05-04T15:36:50.507018+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.112303+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:read",
+                  "label": "Manajemen Rekaman",
+                  "description": "Melihat tabel daftar rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 65,
+                  "CreatedAt": "2026-06-11T09:38:51.493182+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.136931+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:manage",
+                  "label": "Manajemen Rekaman",
+                  "description": "Mengelola rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 29,
+                  "CreatedAt": "2026-05-04T15:36:50.573203+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.162842+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:delete",
+                  "label": "Manajemen Rekaman",
+                  "description": "Menghapus rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 66,
+                  "CreatedAt": "2026-06-11T09:38:51.498691+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.189615+07:00",
+                  "DeletedAt": null,
+                  "key": "room:manage_permissions",
+                  "label": "Manajemen izin Kontrol Ruangan Rapat",
+                  "description": "Manajemen izin Kontrol Ruangan Rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 67,
+                  "CreatedAt": "2026-06-11T09:38:51.50168+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.217615+07:00",
+                  "DeletedAt": null,
+                  "key": "ui:manage_screen",
+                  "label": "Manajemen Layar Rapat",
+                  "description": "Mengelola layar rapat",
+                  "scope": "ui"
+                },
+                {
+                  "ID": 40,
+                  "CreatedAt": "2026-05-04T15:36:50.718241+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.241031+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:create",
+                  "label": "Manajemen Layar Rapat",
+                  "description": "Merekam layar rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 56,
+                  "CreatedAt": "2026-05-04T15:36:50.889211+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.272109+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_participants",
+                  "label": "Manajemen Peserta Rapat",
+                  "description": "Melihat daftar peserta rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 68,
+                  "CreatedAt": "2026-06-11T09:38:51.509701+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.299078+07:00",
+                  "DeletedAt": null,
+                  "key": "room:manage_participants",
+                  "label": "Manajemen Peserta Rapat",
+                  "description": "Mengelola peserta",
+                  "scope": "api"
+                },
+                {
+                  "ID": 46,
+                  "CreatedAt": "2026-05-04T15:36:50.778356+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.325382+07:00",
+                  "DeletedAt": null,
+                  "key": "room:waiting_room",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mengaktifkan ruang tunggu",
+                  "scope": "api"
+                },
+                {
+                  "ID": 47,
+                  "CreatedAt": "2026-05-04T15:36:50.790331+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.358178+07:00",
+                  "DeletedAt": null,
+                  "key": "room:search_other",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mencari ruangan rapat lain",
+                  "scope": "api"
+                },
+                {
+                  "ID": 48,
+                  "CreatedAt": "2026-05-04T15:36:50.802824+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.382186+07:00",
+                  "DeletedAt": null,
+                  "key": "room:generate_password",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Memuat ulang sandi",
+                  "scope": "api"
+                },
+                {
+                  "ID": 49,
+                  "CreatedAt": "2026-05-04T15:36:50.815049+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.40806+07:00",
+                  "DeletedAt": null,
+                  "key": "room:mute_on_entry",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Bisukan peserta ketika masuk",
+                  "scope": "api"
+                },
+                {
+                  "ID": 50,
+                  "CreatedAt": "2026-05-04T15:36:50.824887+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.434696+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_member_list",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Melihat daftar peserta rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 51,
+                  "CreatedAt": "2026-05-04T15:36:50.835782+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.460573+07:00",
+                  "DeletedAt": null,
+                  "key": "room:set_file_size",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mengatur ukuran berkas",
+                  "scope": "api"
+                },
+                {
+                  "ID": 52,
+                  "CreatedAt": "2026-05-04T15:36:50.846688+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.48762+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_recordings",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Melihat daftar rekaman",
+                  "scope": "api"
+                }
+              ],
+              "created_at": "2026-05-04T15:36:50.985011+07:00",
+              "updated_at": "2026-06-11T10:57:15.494904+07:00"
+            },
+            {
+              "id": 2,
+              "name": "moderator",
+              "description": "Moderator Ruangan",
+              "permissions": [
+                {
+                  "ID": 3,
+                  "CreatedAt": "2026-05-04T15:36:50.223373+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.984813+07:00",
+                  "DeletedAt": null,
+                  "key": "room:read",
+                  "label": "Manajemen Ruangan",
+                  "description": "Melihat tabel daftar ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 1,
+                  "CreatedAt": "2026-05-04T15:36:50.16336+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:32.904417+07:00",
+                  "DeletedAt": null,
+                  "key": "module:rooms:access",
+                  "label": "Manajemen Ruangan",
+                  "description": "Menyembunyikan menu ruangan",
+                  "scope": "api"
+                },
+                {
+                  "ID": 17,
+                  "CreatedAt": "2026-05-04T15:36:50.434997+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.05708+07:00",
+                  "DeletedAt": null,
+                  "key": "user:read",
+                  "label": "Manajemen Peserta",
+                  "description": "Melihat tabel daftar peserta",
+                  "scope": "api"
+                },
+                {
+                  "ID": 22,
+                  "CreatedAt": "2026-05-04T15:36:50.494902+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.086079+07:00",
+                  "DeletedAt": null,
+                  "key": "module:recordings:access",
+                  "label": "Manajemen Rekaman",
+                  "description": "Menyembunyikan menu rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 23,
+                  "CreatedAt": "2026-05-04T15:36:50.507018+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.112303+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:read",
+                  "label": "Manajemen Rekaman",
+                  "description": "Melihat tabel daftar rekaman",
+                  "scope": "api"
+                },
+                {
+                  "ID": 67,
+                  "CreatedAt": "2026-06-11T09:38:51.50168+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.217615+07:00",
+                  "DeletedAt": null,
+                  "key": "ui:manage_screen",
+                  "label": "Manajemen Layar Rapat",
+                  "description": "Mengelola layar rapat",
+                  "scope": "ui"
+                },
+                {
+                  "ID": 40,
+                  "CreatedAt": "2026-05-04T15:36:50.718241+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.241031+07:00",
+                  "DeletedAt": null,
+                  "key": "recording:create",
+                  "label": "Manajemen Layar Rapat",
+                  "description": "Merekam layar rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 56,
+                  "CreatedAt": "2026-05-04T15:36:50.889211+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.272109+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_participants",
+                  "label": "Manajemen Peserta Rapat",
+                  "description": "Melihat daftar peserta rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 68,
+                  "CreatedAt": "2026-06-11T09:38:51.509701+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.299078+07:00",
+                  "DeletedAt": null,
+                  "key": "room:manage_participants",
+                  "label": "Manajemen Peserta Rapat",
+                  "description": "Mengelola peserta",
+                  "scope": "api"
+                },
+                {
+                  "ID": 46,
+                  "CreatedAt": "2026-05-04T15:36:50.778356+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.325382+07:00",
+                  "DeletedAt": null,
+                  "key": "room:waiting_room",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mengaktifkan ruang tunggu",
+                  "scope": "api"
+                },
+                {
+                  "ID": 47,
+                  "CreatedAt": "2026-05-04T15:36:50.790331+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.358178+07:00",
+                  "DeletedAt": null,
+                  "key": "room:search_other",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mencari ruangan rapat lain",
+                  "scope": "api"
+                },
+                {
+                  "ID": 48,
+                  "CreatedAt": "2026-05-04T15:36:50.802824+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.382186+07:00",
+                  "DeletedAt": null,
+                  "key": "room:generate_password",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Memuat ulang sandi",
+                  "scope": "api"
+                },
+                {
+                  "ID": 49,
+                  "CreatedAt": "2026-05-04T15:36:50.815049+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.40806+07:00",
+                  "DeletedAt": null,
+                  "key": "room:mute_on_entry",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Bisukan peserta ketika masuk",
+                  "scope": "api"
+                },
+                {
+                  "ID": 50,
+                  "CreatedAt": "2026-05-04T15:36:50.824887+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.434696+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_member_list",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Melihat daftar peserta rapat",
+                  "scope": "api"
+                },
+                {
+                  "ID": 51,
+                  "CreatedAt": "2026-05-04T15:36:50.835782+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.460573+07:00",
+                  "DeletedAt": null,
+                  "key": "room:set_file_size",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Mengatur ukuran berkas",
+                  "scope": "api"
+                },
+                {
+                  "ID": 52,
+                  "CreatedAt": "2026-05-04T15:36:50.846688+07:00",
+                  "UpdatedAt": "2026-06-11T10:34:33.48762+07:00",
+                  "DeletedAt": null,
+                  "key": "room:view_recordings",
+                  "label": "Manajemen Akses Rapat",
+                  "description": "Melihat daftar rekaman",
+                  "scope": "api"
+                }
+              ],
+              "created_at": "2026-05-04T15:36:52.487595+07:00",
+              "updated_at": "2026-06-11T10:57:15.987821+07:00"
+            }
+          ]
+
+docs: "Admin endpoint: Retrieves a list of all authorization roles implemented in the system."

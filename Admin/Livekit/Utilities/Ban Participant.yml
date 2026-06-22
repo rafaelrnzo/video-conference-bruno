@@ -1,0 +1,51 @@
+info:
+  name: Ban Participant
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/livekit/ban"
+  body:
+    type: json
+    data: |-
+      {
+          "room_code": "S911OABi1a",
+          "identity": "admin"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/livekit/ban"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room_code": "room_code",
+              "identity": "participant_identity"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Participant banned successfully"
+          }
+
+docs: "Moderation endpoint: Bans a participant from a room, preventing them from rejoining."

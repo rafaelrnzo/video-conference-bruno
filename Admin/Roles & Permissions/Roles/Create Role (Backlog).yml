@@ -1,0 +1,55 @@
+info:
+  name: Create Role (Backlog)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/roles"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Manager",
+          "description": "Store Manager Role"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/roles"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "name": "Manager",
+              "description": "Store Manager Role"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Role created successfully",
+              "role": {
+                  "id": 3,
+                  "name": "Guest"
+              }
+          }
+
+docs: "Admin endpoint: Instantiates a new arbitrary role."

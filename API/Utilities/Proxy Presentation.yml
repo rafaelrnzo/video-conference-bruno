@@ -1,0 +1,38 @@
+info:
+  name: Proxy Presentation
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/presentations/1"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/presentations/1"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "url": "https://proxied-url.com/presentation.pdf",
+              "status": "proxied"
+          }
+
+docs: Proxies an active presentation stream or file to bypass CORS restrictions or access issues securely.

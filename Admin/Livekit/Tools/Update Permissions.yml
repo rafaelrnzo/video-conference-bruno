@@ -1,0 +1,57 @@
+info:
+  name: Update Permissions
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/livekit/rooms/permissions"
+  body:
+    type: json
+    data: |-
+      {
+          "room": "room_name",
+          "identity": "user_identity",
+          "permissions": {
+              "canPublish": false
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/livekit/rooms/permissions"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room": "room_name",
+              "identity": "user_identity",
+              "permissions": {
+                  "canPublish": false
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Participant permissions updated successfully"
+          }
+
+docs: "Admin endpoint: Dynamically modifies the LiveKit permissions (e.g. canPublish, canSubscribe) for a specific participant."

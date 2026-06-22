@@ -1,0 +1,52 @@
+info:
+  name: Start Recording
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/admin/livekit/recordings/start
+  body:
+    type: json
+    data: |-
+      {
+          "room": "test",
+          "room_name": "test"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/livekit/recordings/start"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room": "room_name"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "egress_id": "egress_uuid",
+              "status": "starting",
+              "room": "room_name"
+          }
+
+docs: "Admin endpoint: Instructs the recording egress service to start recording a specific room immediately."

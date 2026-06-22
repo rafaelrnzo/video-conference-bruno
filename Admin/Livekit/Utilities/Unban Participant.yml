@@ -1,0 +1,51 @@
+info:
+  name: Unban Participant
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/livekit/unban"
+  body:
+    type: json
+    data: |-
+      {
+          "room_code": "AGdQvllR9N",
+          "identity": "superadmin"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/livekit/unban"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room_code": "S911OABi1a",
+              "identity": "3"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Participant unbanned successfully"
+          }
+
+docs: "Moderation endpoint: Unbans a previously banned participant from a room."

@@ -1,0 +1,85 @@
+info:
+  name: Join room
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/livekit/token"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "room_code": "seoCAI2lqJ"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/livekit/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room": "room_name",
+              "identity": "user_identity",
+              "name": "User Name"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "token": "livekit_generated_access_token_here"
+          }
+  - name: Ended
+    request:
+      url: "{{base_url}}/api/livekit/token"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: |-
+          {
+              "room_code": "seoCAI2lqJ"
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: content-length
+          value: "63"
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 11 Jun 2026 04:48:14 GMT
+      body:
+        type: json
+        data: |-
+          {
+            "error": "Meeting has ended at: Fri, 27 Mar 2026 10:00:00 WIB"
+          }
+
+docs: Generates a LiveKit access token scoped securely for the requested room and participant.

@@ -1,0 +1,37 @@
+info:
+  name: Delete Recording
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/recordings/1"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/recordings/1"
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Recording deleted successfully"
+          }
+
+docs: "Admin endpoint: Permanently deletes a specific recording metadata and optionally its associated file from storage."

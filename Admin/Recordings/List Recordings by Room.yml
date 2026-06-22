@@ -1,0 +1,51 @@
+info:
+  name: List Recordings by Room
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/admin/recordings"
+  params:
+    - name: room_id
+      value: Hejjjhuz1B
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/recordings"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "id": 1,
+                  "room": "room_name",
+                  "egress_id": "egress_uuid",
+                  "status": "COMPLETED",
+                  "url": "https://storage/..."
+              }
+          ]
+
+docs: "Admin endpoint: Retrieves a paginated array of all stored meeting recordings."

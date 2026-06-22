@@ -1,0 +1,58 @@
+info:
+  name: Get Room by Code
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/rooms/seoCAI2lqJ"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/rooms/seoCAI2lqJ"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-length
+          value: "450"
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 11 Jun 2026 04:48:58 GMT
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "name": "test room ",
+            "room_code": "seoCAI2lqJ",
+            "start_date": "2026-03-27T09:00:00+07:00",
+            "end_date": "2026-03-27T10:00:00+07:00",
+            "group_id": null,
+            "assigned_to": null,
+            "banned_users": null,
+            "description": "",
+            "max_participants": 105,
+            "max_upload_size": 5,
+            "presentation_path": "",
+            "createdById": 10,
+            "createdAt": "2026-05-11T09:52:07.096301+07:00",
+            "updatedAt": "2026-05-11T09:52:07.096301+07:00",
+            "is_mute_on_start": false,
+            "enable_start_room": false,
+            "status": "ended"
+          }
+
+docs: Fetches detailed information about a specific room using its unique code string.

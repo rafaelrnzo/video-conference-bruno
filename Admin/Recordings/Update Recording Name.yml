@@ -1,0 +1,49 @@
+info:
+  name: Update Recording Name
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{base_url}}/admin/recordings/1"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "New Recording Name"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/recordings/1"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+              "name": "New Recording Name"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Recording renamed successfully"
+          }
+
+docs: "Admin endpoint: Renames the human-readable title of an existing recording."

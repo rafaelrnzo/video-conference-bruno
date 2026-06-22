@@ -1,0 +1,37 @@
+info:
+  name: Delete Role (Backlog)
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/roles/1"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/roles/1"
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Role deleted successfully"
+          }
+
+docs: "Admin endpoint: Permanently removes a specific role from the system."

@@ -1,0 +1,7 @@
+info:
+  name: Rooms (Static)
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

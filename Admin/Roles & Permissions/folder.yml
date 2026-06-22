@@ -1,0 +1,7 @@
+info:
+  name: Roles & Permissions
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

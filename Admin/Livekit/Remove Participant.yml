@@ -1,0 +1,51 @@
+info:
+  name: Remove Participant
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/livekit/participants"
+  body:
+    type: json
+    data: |-
+      {
+          "room": "room_name",
+          "identity": "user_identity"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/livekit/participants"
+      method: DELETE
+      body:
+        type: json
+        data: |-
+          {
+              "room": "room_name",
+              "identity": "user_identity"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Participant removed successfully"
+          }
+
+docs: "Admin endpoint: Forcefully removes (disconnects) an active participant from a room."

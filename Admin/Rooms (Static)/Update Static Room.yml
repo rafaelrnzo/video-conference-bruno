@@ -1,0 +1,63 @@
+info:
+  name: Update Static Room
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{base_url}}/admin/rooms/41"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "name": "roomrom",
+          "description": "Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim Rapat mingguan tim",
+          "max_participants": 50,
+          "assigned_to": ["user1@example.com","user2@example.com"],
+          "group_id": 1,
+          "start_date": "2026-05-11T11:00:00+07:00",
+          "end_date": "2026-05-11T15:00:00+07:00",
+          "password": "secret123",
+          "max_upload_size": 25,
+          "is_mute_on_start": true,
+          "enable_start_room": true
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/rooms/1"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+              "name": "Updated Standup",
+              "code": "standup-updated"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Static room updated successfully"
+          }
+
+docs: "Admin endpoint: Modifies the details (e.g. name, configurations) of a static room."

@@ -1,0 +1,67 @@
+info:
+  name: Save Poll
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/polls"
+  body:
+    type: json
+    data: |-
+      {
+          "room_id": 1,
+          "question": "Are you agree?",
+          "options": [
+              "Yes",
+              "No"
+          ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/polls"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "room_id": 1,
+              "question": "Are you agree?",
+              "options": [
+                  "Yes",
+                  "No"
+              ]
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Poll saved successfully",
+              "poll": {
+                  "id": 1,
+                  "question": "Are you agree?",
+                  "options": [
+                      "Yes",
+                      "No"
+                  ]
+              }
+          }
+
+docs: "Admin endpoint: Drafts or saves a new poll into a specific room's timeline."

@@ -1,0 +1,37 @@
+info:
+  name: Remove Member
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/groups/1/members/2"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/groups/1/members/2"
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "User removed from group successfully"
+          }
+
+docs: "Admin endpoint: Removes a specified user from a specific group."

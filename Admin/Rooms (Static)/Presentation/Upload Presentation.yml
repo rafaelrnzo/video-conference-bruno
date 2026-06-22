@@ -1,0 +1,49 @@
+info:
+  name: Upload Presentation
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/admin/rooms/21/presentation"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - u0pRu2D-R/menu jan 2026 drinks.pdf
+  auth:
+    type: bearer
+    token: eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJqVmVaVl9RaW9nYzRmQW4wVDRJT0Q2X1M4LW5FbXZ2elg0V0NYLXRJTDJrIn0.eyJleHAiOjE3Nzg1OTM4NzQsImlhdCI6MTc3ODU1Nzg3NCwianRpIjoiZGEyYmMxYTAtNjRlOS00MGVkLTkxZGEtYmUyM2I5MDUxZTEwIiwiaXNzIjoiaHR0cDovL2tleWNsb2FrLjEwLjcwLjAuNDUubmlwLmlvL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJmOGI1OTMxMC02ZDg3LTQxYjktOTFiYS02MzJhNWViNzc2ZDIiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJiYWRpa2xhdCIsInNlc3Npb25fc3RhdGUiOiIxNDU1MGU2MC05MDUxLTQwODYtOTc4ZS0zYzAxOWM0ZjRkNzYiLCJhY3IiOiIxIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIHNzbyIsInNpZCI6IjE0NTUwZTYwLTkwNTEtNDA4Ni05NzhlLTNjMDE5YzRmNGQ3NiIsInByZV9yb2xlIjoic3VwZXJhZG1pbiIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwib3JnIjoxLCJuYW1lIjoic3VwZXJhZG1pbiIsImZpcnN0X25hbWUiOiJzdXBlcmFkbWluIiwiZW1haWwiOiJ5YXNtZWVuLnNwZW5jZXJAaG90bWFpbC5jb20iLCJ1c2VybmFtZSI6InN1cGVyYWRtaW4iLCJpbnN0YW5zaSI6WyJiYWhhc2EiLCJiZWxhX25lZ2FyYSIsInRla2Z1bmdoYW4iLCJwdXNqZW1lbiIsImJhZGlrbGF0Il19.fzY53CSeUfhEgOw1zvwJz-BQpOmwyM_hyt6yaehfgxlWbJg_RHoXqKQjhqrdpTpIH36trxiuzcA3eR2DRotT4vPfh389VYh84MVfV3NG0Ba7sACGuE-qzK8UvqpLghAHUxzkBMK3P_RKOEM8xVtS5ur5fVtytYb57edV28e99OHEp4-L9e6Xf7gL3wYh-OVuVKh-N8p_l8k5PbVuJ4bSaHI3K5mIh2T_Fyu_5qF9Hm9dmJ8THy4FplySch6tqfsZdlnNwXaAHJZkfaCgZ0_SIKgjG31NizwOYFSbHJBScBPNAtsBX0-U3JVTU1C-3uSgjh7I5tOYcZFn-n5zoDxfrw
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/rooms/1/presentation"
+      method: POST
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Presentation uploaded successfully",
+              "presentation_id": 1,
+              "status": "processing"
+          }
+
+docs: "Admin endpoint: Uploads and processes a presentation document (PDF/PPT) for immediate use within a specific room."

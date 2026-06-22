@@ -1,0 +1,37 @@
+info:
+  name: Delete Static Room
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/admin/rooms/1"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/rooms/1"
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Static room deleted successfully"
+          }
+
+docs: "Admin endpoint: Deletes a statically provisioned room from the database."

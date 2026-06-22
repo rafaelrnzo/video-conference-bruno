@@ -1,0 +1,42 @@
+info:
+  name: List Active Rooms
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/admin/livekit/rooms"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/admin/livekit/rooms"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "sid": "RM_xxxxx",
+                  "name": "room_name",
+                  "empty_timeout": 300,
+                  "max_participants": 50
+              }
+          ]
+
+docs: "Admin endpoint: Retrieves an array of all currently active LiveKit rooms running on the media server."

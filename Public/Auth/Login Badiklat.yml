@@ -1,0 +1,36 @@
+info:
+  name: Login Badiklat
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{auth_services}}/realms/master/protocol/openid-connect/token"
+  headers:
+    - name: coibn
+      value: ""
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: badiklat
+      - name: client_secret
+        value: e7T84xjZVJS6qhwyXGB5yW1Bn9j9IqGs
+      - name: grant_type
+        value: password
+      - name: username
+        value: superadmin
+      - name: password
+        value: Badiklat2025!
+  auth: inherit
+
+runtime:
+  variables:
+    - name: auth_services
+      value: http://keycloak.10.70.0.45.nip.io
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,27 @@
+info:
+  name: Bulk Admit
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:8080/api/livekit/admit-bulk
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer <YOUR_JWT_TOKEN>
+  body:
+    type: json
+    data: |-
+      {
+          "room_code": "YOUR_ROOM_CODE",
+          "identities": ["user_identity_1", "user_identity_2", "user_identity_3"]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
